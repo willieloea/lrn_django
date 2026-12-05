@@ -8,3 +8,8 @@ wheels/
 
 # Virtual environments
 .venv
+
+# other
+django-docs-6.1-en/
+
+**/*.sqlite3
