@@ -1,9 +1,20 @@
-from django.shortcuts import render
 from django.http import HttpResponse
+from django.shortcuts import render
+from django.template import loader
+
+from .models import Question
 
 def index(request):
-    # HTTP request in, HTTP response out
-    return HttpResponse("Hello, world. You're at the polls index.")
+    """Return the 5 most recent questions
+
+    This function gathers context (a dictionary), passes it to the view
+    template, and returns an HTTP response.
+    """
+    latest_question_list = Question.objects.order_by("-pub_date")[:5]
+    context = {"latest_question_list": latest_question_list}
+
+    template = loader.get_template("polls/index.html")
+    return HttpResponse(template.render(context, request))
 
 
 def detail(request, question_id):
