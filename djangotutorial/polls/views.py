@@ -27,6 +27,14 @@ class DetailView(generic.DetailView):
     model = Question # knows to use question variable for context object
     template_name = "polls/detail.html"
 
+    def get_queryset(self):
+        """
+        Excludes any questions that aren't published yet.
+
+        This method is automatically called when the Detail view is visited.
+        """
+        return Question.objects.filter(pub_date__lte=timezone.now())
+
 
 class ResultsView(generic.DetailView):
     model = Question
